@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Милый сайт 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9ecf,#ffe3f1,#fff);
+overflow:hidden;
+text-align:center;
+}
+
+.screen{
+display:none;
+padding:20px;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+width:90%;
+max-width:420px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+margin:10px;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+
+.yes{background:#ff4d88;color:white;}
+.no{background:#999;color:white;position:absolute;}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+.confetti{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+<div class="confetti" id="confetti"></div>
+
+<!-- 1 -->
+<div class="screen active" id="s1">
+<div class="card">
+<h2>💖 Нажми начать 💖</h2>
+<button class="yes" onclick="next(2)">Начать 💕</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="screen" id="s2">
+<div class="card">
+<h2>⚠️ Включи запись экрана 📱</h2>
+<button class="yes" onclick="next(3)">Готово ❤️</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="screen" id="s3">
+<div class="card">
+<h2>🥺 Готова?</h2>
+<button class="yes" onclick="next(4)">Да 💖</button>
+<button class="no" id="noBtn">Нет 😝</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="screen" id="s4">
+<div class="card">
+<h2>💖 Ты хочешь стать девушкой Владушки?</h2>
+<button class="yes" onclick="next(5)">Да 💋</button>
+<button class="yes" onclick="next(5)">🤗</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="screen" id="s5">
+<div class="card">
+<h2>🥰 Контрольный вопрос</h2>
+<button class="yes" onclick="next(6)">Точно да 💖</button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="screen" id="s6">
+<div class="card">
+<h2>🎉 Поздравляем!</h2>
+<p>Вы теперь пара 💖💖💖</p>
+<button class="yes" onclick="next(7)">Открыть сертификат</button>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="screen" id="s7">
+<div class="card">
+<h2>💌 ОФИЦИАЛЬНО 💌</h2>
+<p>
+Вы официально стали парой ❤️<br><br>
+💋 Поцелуи разрешены<br>
+🤗 Обнимашки включены<br>
+🌹 Счастье активировано<br>
+</p>
+<h3>❤️ Люблю тебя ❤️</h3>
+</div>
+</div>
+
+<script>
+
+// переключение экранов
+function next(n){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById('s'+n).classList.add('active');
+
+if(n===6){
+confetti();
+}
+}
+
+// убегающая кнопка
+const noBtn=document.getElementById("noBtn");
+
+function moveBtn(){
+noBtn.style.top=Math.random()*80+"vh";
+noBtn.style.left=Math.random()*80+"vw";
+}
+
+noBtn.addEventListener("mouseover",moveBtn);
+noBtn.addEventListener("touchstart",moveBtn);
+
+// сердечки
+const hearts=document.getElementById("hearts");
+
+for(let i=0;i<30;i++){
+let d=document.createElement("div");
+d.className="heart";
+d.innerHTML="❤️";
+d.style.left=Math.random()*100+"%";
+d.style.fontSize=(10+Math.random()*20)+"px";
+d.style.animationDuration=(4+Math.random()*5)+"s";
+hearts.appendChild(d);
+}
+
+// конфетти
+function confetti(){
+const c=document.getElementById("confetti");
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.innerHTML="✨";
+s.style.position="absolute";
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.fontSize="20px";
+c.appendChild(s);
+setTimeout(()=>s.remove(),3000);
+}
+}
+
+</script>
+
+</body>
+</html>
